@@ -1,39 +1,31 @@
-// Prints the stored entry, byte for byte, and nothing else.
+// main.ts — prints this submission's entry text to stdout, untouched.
+// Runs under Node 22 using only the standard library (node: imports).
 //
-// The review lives in a plain text file beside this module, so the
-// code stays tiny: figure out where we are, load that file, and push
-// its contents straight to standard output.
+// The review itself is stored in entry.txt, in the same directory as
+// this file. The program does three things: work out its own folder
+// from its module URL, load the neighbouring entry file as raw bytes,
+// and write those bytes straight out. Nothing is added, trimmed, or
+// reformatted along the way.
 
-/**
- * Build the location of entry.txt from this module's own URL.
- *
- * Converting the module URL to a directory path lets the program
- * work no matter which folder the caller happens to run it from.
- */
-function locateEntryFile(): string {
-  const moduleUrl = new URL(import.meta.url);
-  const folder = new URL(".", moduleUrl);
-  return new URL("entry.txt", folder).pathname;
+import { readFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+// Anchor the lookup to this file's location rather than the caller's
+// working directory, so the entry is found no matter where the
+// process is launched from.
+const here = dirname(fileURLToPath(import.meta.url));
+const entryPath = join(here, "entry.txt");
+
+let contents;
+try {
+  // Read as a Buffer (no encoding argument) so the bytes that reach
+  // stdout are exactly the bytes stored on disk.
+  contents = await readFile(entryPath);
+} catch (err) {
+  const reason = err instanceof Error ? err.message : String(err);
+  console.error(`main.ts: unable to read ${entryPath}: ${reason}`);
+  process.exit(1);
 }
 
-/**
- * Load the entry as raw bytes.
- *
- * Bytes are used instead of decoded text so the output matches
- * the file on disk exactly, with no newline or encoding changes.
- */
-async function fetchEntryBytes(): Promise<Uint8Array> {
-  const target = locateEntryFile();
-  try {
-    return await Deno.readFile(target);
-  } catch (cause) {
-    const detail = cause instanceof Error ? cause.message : `${cause}`;
-    console.error(
-      `Could not read the entry file at ${target} — check that entry.txt sits beside main.ts. (${detail})`,
-    );
-    Deno.exit(1);
-  }
-}
-
-const payload = await fetchEntryBytes();
-await Deno.stdout.write(payload);
+process.stdout.write(contents);

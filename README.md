@@ -14,14 +14,15 @@ before delivering a verdict far harsher than any star rating.
 
 > Feeds me late, shuts doors I own, hogs my laptop-bed, and my 3am zoomies brought neighbours round. I'm rehoming him.
 
-## How to run it
+## How to run
 
-Execute the program from this folder with Deno:
+You need Node 22 — no other runtime and no installed dependencies.
+From this folder, run:
 
 ```
-deno run --allow-read main.ts
+node main.ts
 ```
 
-You should see only the quoted line appear on stdout. That text is
-kept separately in `entry.txt`; the program's job is simply to read
-that file and reproduce it faithfully.
+The one line quoted above is all that appears on stdout. The text
+itself lives in `entry.txt`, next to the program; `main.ts` simply
+locates that file, reads it, and reproduces its contents exactly.

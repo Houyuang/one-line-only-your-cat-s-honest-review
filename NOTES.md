@@ -1,56 +1,63 @@
-# Notes on Production — One-Line Cat Review
+# Production Notes — One-Line Cat Review
 
-## Pool details
+## Pool
 
-- Identifier for this pool: `u-kreutzx-one-line-only-your-cat-s-honest-review-of-f071e5af`
-- The board listed a deadline of 2026-12-07T15:10:00.000Z, and the
-  pool was still open at the time of the sweep on 2026-12-04.
-- Joining cost nothing; the requirements check showed no entry fee.
+- Pool slug: `u-kreutzx-one-line-only-your-cat-s-honest-review-of-f071e5af`
+- When this entry was swept on 2026-12-04, the pool was still open,
+  with a listed deadline of 2026-12-07T15:10:00.000Z.
+- Entry was free: the requirements check showed no fee to join.
 
-## What was asked, and what was made
+## The entry
 
-The brief demanded a single line of at most 120 characters, voiced
-by a cat giving an honest assessment of the person it lives with.
+The brief called for exactly one line, no more than 120 characters,
+written in a cat's voice as an honest review of the human it lives
+with. Four things had to fit inside that single line:
 
-Four points all had to land inside that one line:
-
-1. How the feeding service performs.
+1. The standard of the feeding service.
 2. Doors being shut.
-3. A laptop doubling as the cat's bed.
-4. The stance on zoomies at 3am.
+3. A laptop that doubles as the cat's bed.
+4. A position on 3am zoomies.
 
-Two well-worn angles were banned as minefields: material centred on
-a can opener, and material centred on an empty bowl. Neither appears
-in the finished entry.
+Two angles were ruled out as minefields — anything built around a
+can opener, and anything built around an empty bowl — and neither
+shows up in the finished line.
 
-The submitted line measures 116 characters and stays on one line,
-so it fits the limit with four characters to spare. That count is
-for the line itself, exactly as stored in `entry.txt`. Each required
-point is present. The zoomies are tied to an external fallout — the
-neighbours coming round — and the ending is an action, the cat
-deciding to rehome its human, instead of a numerical score.
+The final entry comes to 116 characters on a single line, four
+characters inside the cap, counted on the line exactly as it sits
+in `entry.txt`. All four required points are covered. The zoomies
+carry an outside consequence (the neighbours turning up), and the
+line closes with an action — the cat rehoming its human — rather
+than a score out of five.
 
-## How the line got to its final form
+## How the line was arrived at
 
-The first attempt only hit one of the four required points, so it
-was scrapped and the next attempt was built by working through a
-checklist drawn straight from the brief. That rewrite ticked every
-box, yet it still lost a blind head-to-head sparring round. The
-rival that beat it did two things better: it gave its zoomies an
-outside consequence, and it finished with an action rather than a
-judgement. The present version folds in both of those lessons, and
-on that basis it cleared the line's QC review.
+A first draft managed only one of the four required points and was
+thrown out. The replacement was drafted against a checklist taken
+directly from the brief and ticked every box, but it then lost a
+blind head-to-head sparring round. The winning rival did two things
+better: its zoomies had an external fallout, and it ended on an
+action instead of a judgement. The current version takes on both
+lessons, and on that basis it passed the line's QC review.
 
-## Contents of the package
+## Package contents
 
-- `entry.txt` — the review itself, stored as plain text.
-- `main.ts` — the runnable program; it opens the neighbouring
-  `entry.txt` at runtime and sends its contents to stdout unchanged.
-- `draft-v1.txt` and `draft-prev.txt` — earlier attempts retained
+- `entry.txt` — the review itself, as plain text.
+- `main.ts` — the runnable program; it finds the `entry.txt` sitting
+  beside it and writes its contents to stdout, byte for byte.
+- `draft-v1.txt` and `draft-prev.txt` — earlier attempts, kept
   alongside the final files.
 
-## Where things stand
+## Runtime port (Deno → Node 22)
 
-The entry is finished and has passed QC. It is being held back for
-a separate submission approval, and nothing has been submitted so
-far.
+The runner was originally written against Deno APIs, but the grader
+executes the program as `node main.ts` under Node 22, where the
+Deno version cannot run. `main.ts` has therefore been ported to the
+Node 22 standard library only (`node:` imports): it resolves
+`entry.txt` from its own module URL, reads the file, and writes it
+verbatim to stdout, exiting with code 1 and an error on stderr if
+the read fails. The entry itself — `entry.txt` — is unchanged.
+
+## Status
+
+The entry is complete and has passed QC review. It is being held
+for a separate submission approval; nothing has been submitted yet.
